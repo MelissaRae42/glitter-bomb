@@ -1,11 +1,11 @@
-# Glitter Bomb Artwork and Branding License
+# Glitter Suite Artwork and Branding License
 
 Copyright © 2026 Melissa Rae. All rights reserved
 to the extent permitted by applicable law.
 
 ## Source Code
 
-The Glitter Bomb source code is licensed under the
+The Glitter Suite source code is licensed under the
 MIT License, as provided in the LICENSE file.
 
 ## Artwork and Visual Assets
