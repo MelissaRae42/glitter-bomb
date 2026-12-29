@@ -30,18 +30,11 @@ local function learned(groups)
  return result
 end
 local function scan()
+ local auras=Suite:ReadHelpfulAuras("player")
+ if not auras then return nil end
  local found={}
- for i=1,40 do
-  local id,name,icon,expiry
-  if C_UnitAuras and C_UnitAuras.GetBuffDataByIndex then
-   local a=C_UnitAuras.GetBuffDataByIndex("player",i)
-   if not a then break end
-   id,name,icon,expiry=a.spellId,a.name,a.icon,a.expirationTime
-  elseif UnitBuff then
-   local n,t,_,_,_,e,_,_,_,s=UnitBuff("player",i)
-   if not n then break end
-   id,name,icon,expiry=s,n,t,e
-  else return nil end
+ for _,a in ipairs(auras) do
+  local id,name,icon,expiry=a.spellId,a.name,a.icon,a.expirationTime
   local key=types[id] or types[name]
   if key then found[key]={name=name,icon=icon,expiry=expiry} end
  end

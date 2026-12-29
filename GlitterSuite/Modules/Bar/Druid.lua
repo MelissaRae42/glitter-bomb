@@ -15,19 +15,12 @@ for _,buff in ipairs(buffs) do
  for _,id in ipairs(buff.equivalent or {}) do bySpell[id]=buff.key end
 end
 
-local function scan(legacy)
+local function scan()
+ local auras=Suite:ReadHelpfulAuras("player")
+ if not auras then return nil end
  local found={}
- for i=1,40 do
-  local name,icon,expiry,id
-  if not legacy and C_UnitAuras and C_UnitAuras.GetBuffDataByIndex then
-   local a=C_UnitAuras.GetBuffDataByIndex("player",i)
-   if not a then break end
-   name,icon,expiry,id=a.name,a.icon,a.expirationTime,a.spellId
-  elseif UnitBuff then
-   local n,t,_,_,_,e,_,_,_,s=UnitBuff("player",i)
-   if not n then break end
-   name,icon,expiry,id=n,t,e,s
-  else return nil end
+ for _,a in ipairs(auras) do
+  local name,icon,expiry,id=a.name,a.icon,a.expirationTime,a.spellId
   local key=bySpell[id] or bySpell[name]
   if key then found[key]={name=name,icon=icon,expiry=expiry} end
  end
@@ -109,7 +102,6 @@ function G.attachDruid(d,tab)
  end
  local function update()
   local found=attempt("auras",scan)
-  if not found and UnitBuff and C_UnitAuras and C_UnitAuras.GetBuffDataByIndex then found=attempt("UnitBuff",scan,true) end
   local combat=InCombatLockdown()
   local ready=not combat and d.alerts and not UnitIsDeadOrGhost("player")
   for _,b in ipairs(buffs) do

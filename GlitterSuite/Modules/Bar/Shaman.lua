@@ -28,17 +28,10 @@ local function duration(left)
  return ("%d:%02d"):format(math.floor(n/60),n%60)
 end
 local function shieldState()
- for i=1,40 do
-  local id,name,icon,n,expiry
-  if C_UnitAuras and C_UnitAuras.GetBuffDataByIndex then
-   local a=C_UnitAuras.GetBuffDataByIndex("player",i)
-   if not a then return false end
-   id,name,icon,n,expiry=a.spellId,a.name,a.icon,a.applications,a.expirationTime
-  elseif UnitBuff then
-   local title,art,count,_,_,ends,_,_,_,spell=UnitBuff("player",i)
-   if not title then return false end
-   id,name,icon,n,expiry=spell,title,art,count,ends
-  else return nil end
+ local auras=Suite:ReadHelpfulAuras("player")
+ if not auras then return nil end
+ for _,a in ipairs(auras) do
+  local id,name,icon,n,expiry=a.spellId,a.name,a.icon,a.applications,a.expirationTime
   if shieldIDs[id] or name=="Water Shield" or name=="Lightning Shield" or name=="Earth Shield" then
    return true,expiry and expiry>0 and expiry-GetTime() or nil,name,icon,n
   end
@@ -99,7 +92,7 @@ function G.attachShaman(d,tab)
   local imbued,remaining,reason=weaponState()
   local shieldText=active and duration(left) or (active==false and "Missing" or "--")
   if active and n and n>0 then shieldText=n.." • "..shieldText end
-  shield(shieldText,{name or "Elemental shield",n and n>0 and ("Charges   "..n) or nil},art)
+  shield(shieldText,{name or "Elemental shield",active==nil and "Aura data unavailable" or n and n>0 and ("Charges   "..n) or nil},art)
   weapon(imbued and duration(remaining) or reason or (imbued==false and "Missing" or "--"),{"Main hand",reason or (imbued and "Imbue active" or "No imbue detected")},
    GetInventoryItemTexture and GetInventoryItemTexture("player",16))
   if d.showTotems then totems(totemState()) end

@@ -20,38 +20,9 @@ function G.knows(id)
   or yes(G.read(IsPlayerSpell,id)) or yes(G.read(IsSpellKnown,id)) or false
 end
 
--- Aura scans are all-or-nothing if identifiers are withheld. A partial scan
--- must not trigger a missing-buff prompt. Use legacy tuples when available.
+-- The Bar and Notifications share the same restriction-aware reader.
 function G.auras(unit)
- local function scan(modern)
-  local result={}
-  for i=1,40 do
-   local name,id,icon,charges,expiry,source
-   if modern then
-    local a=C_UnitAuras.GetBuffDataByIndex(unit,i)
-    if a==nil then break end
-    if type(G.plain(a))~="table" then return nil end
-    name,id,icon,charges,expiry,source=a.name,a.spellId,a.icon,a.applications,a.expirationTime,a.sourceUnit
-   else
-    name,icon,charges,_,_,expiry,source,_,_,id=UnitBuff(unit,i)
-    if name==nil then break end
-   end
-   name,id,icon,charges,expiry,source=G.plain(name),G.plain(id),G.plain(icon),G.plain(charges),G.plain(expiry),G.plain(source)
-   if type(name)~="string" and type(id)~="number" then return nil end
-   if type(expiry)~="number" or expiry<=0 or expiry>GetTime() then
-    result[#result+1]={name=name,spellId=id,icon=icon,applications=charges,expirationTime=expiry,sourceUnit=source}
-   end
-  end
-  return result
- end
- if C_UnitAuras and type(C_UnitAuras.GetBuffDataByIndex)=="function" then
-  local ok,result=pcall(scan,true)
-  if ok and result then return result end
- end
- if type(UnitBuff)=="function" then
-  local ok,result=pcall(scan,false)
-  if ok then return result end
- end
+ return Suite:ReadHelpfulAuras(unit)
 end
 
 function G.weaponEquipped(slot)

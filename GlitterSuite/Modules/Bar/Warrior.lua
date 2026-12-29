@@ -27,17 +27,10 @@ local function stance()
  return (name:gsub(" Stance$","")),icon,id==71 or name=="Defensive Stance"
 end
 local function shout()
- for i=1,40 do
-  local id,name,expiry,icon
-  if C_UnitAuras and C_UnitAuras.GetBuffDataByIndex then
-   local a=C_UnitAuras.GetBuffDataByIndex("player",i)
-   if not a then return false end
-   id,name,expiry,icon=a.spellId,a.name,a.expirationTime,a.icon
-  elseif UnitBuff then
-   local n,t,_,_,_,e,_,_,_,s=UnitBuff("player",i)
-   if not n then return false end
-   id,name,expiry,icon=s,n,e,t
-  else return nil end
+ local auras=Suite:ReadHelpfulAuras("player")
+ if not auras then return nil end
+ for _,a in ipairs(auras) do
+  local id,name,expiry,icon=a.spellId,a.name,a.expirationTime,a.icon
   if shoutIDs[id] or name=="Battle Shout" then
    return true,expiry and expiry>0 and math.ceil(expiry-GetTime()) or nil,icon
   end

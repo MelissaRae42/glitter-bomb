@@ -1,7 +1,7 @@
 ## Interface: 16001
 ## Title: Glitter Suite
 ## Author: Melissa Mikulas
-## Version: 1.0.25
+## Version: 1.0.26
 ## Notes: Modular quality of life, activity, roleplay and visual effects suite
 ## SavedVariables: GlitterSuiteDB
 ## SavedVariablesPerCharacter: GlitterSuiteCharacterDB
@@ -9,6 +9,7 @@
 ## IconTexture: Interface\AddOns\GlitterSuite\Modules\Hugs\Art\Heart
 
 Core\Modules.lua
+Core\Auras.lua
 Core\Profiles.lua
 Core\Appearance.lua
 Core\Controller.lua

@@ -1,3 +1,9 @@
+# 1.0.26
+- Fix repeated protected aura API errors from Shaman shields in Glitter Bar.
+- Share one restriction-aware helpful-aura reader across all seven aura-reading Bar classes and Glitter Notifications (including Hunter aspects).
+- Check Forever's C_Secrets.ShouldAurasBeSecret before indexed reads; guard native calls and secret values, suppress incomplete scans and missing-buff reminders when data is unavailable, and resume on the next readable refresh. Legacy aura APIs remain supported.
+- Preserve unrelated bar features, secure notification actions, profiles and saved settings. Add restricted/secret aura and recovery regression tests.
+
 # 1.0.25
 - Defer onboarding until the game world is ready, one second after world entry; retry when loading or a hidden UI prevents presentation, and defer in combat.
 - Record actual welcome acknowledgement separately from old settings-open flags. Offer existing beta characters a one-time recovery splash even when module setup is already complete, without resetting their settings.

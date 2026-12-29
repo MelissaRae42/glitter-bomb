@@ -4,37 +4,38 @@ local GlitterCore = Suite.core
 local _, G = ...
 local buffs={[20707]=true,[20762]=true,[20763]=true,[20764]=true,[20765]=true,[27239]=true}
 local function scan(unit,breathOnly)
- if not UnitExists(unit) then return end
- for i=1,40 do
-  local id,name,source,expires
-  if C_UnitAuras and C_UnitAuras.GetBuffDataByIndex then
-   local a=C_UnitAuras.GetBuffDataByIndex(unit,i)
-   if not a then break end
-   id,name,source,expires=a.spellId,a.name,a.sourceUnit,a.expirationTime
-  elseif UnitBuff then
-   local n,_,_,_,_,e,s,_,_,spell=UnitBuff(unit,i)
-   if not n then break end
-   id,name,source,expires=spell,n,s,e
-  else break end
+ if not UnitExists(unit) then return false end
+ local auras=Suite:ReadHelpfulAuras(unit)
+ if not auras then return nil end
+ for _,a in ipairs(auras) do
+  local id,name,source,expires=a.spellId,a.name,a.sourceUnit,a.expirationTime
   if breathOnly then
    if id==5697 or name=="Unending Breath" then return true end
   elseif (buffs[id] or name=="Soulstone Resurrection") and source and UnitIsUnit(source,"player") then
    return {name=GetUnitName(unit,true),untilTime=expires and expires>0 and time()+math.ceil(expires-GetTime()) or nil}
   end
  end
+ return false
 end
 function G.hasBreath()
  return scan("player",true)
 end
 
 local function recipient()
- local a=scan("player") or scan("target") or scan("focus")
+ local unknown=false
+ local function check(unit)
+  local a=scan(unit)
+  if a==nil then unknown=true end
+  return a
+ end
+ local a=check("player") or check("target") or check("focus")
  if a then return a end
  local prefix=IsInRaid() and "raid" or "party"
  for i=1,GetNumGroupMembers() do
-  a=scan(prefix..i)
+  a=check(prefix..i)
   if a then return a end
  end
+ if not unknown then return false end
 end
 local count=C_Item and C_Item.GetItemCount or GetItemCount
 local SHARD=6265
@@ -102,7 +103,7 @@ function G.warlock()
  if a then d.seen=a end
  if d.seen and (not d.seen.untilTime or d.seen.untilTime<=time()) then d.seen=nil end
  local left=a and a.untilTime and a.untilTime-time()
- local status=a and a.name or (d.seen and d.seen.name.."?") or (not ss and "None seen" or "")
+ local status=a and a.name or (d.seen and d.seen.name.."?") or (d.showSS~=false and a==nil and "--" or (not ss and "None seen" or ""))
  if left then status=status..(" %d:%02d"):format(math.floor(left/60),left%60) end
  if ss then status=status=="" and "Ready" or status.." + Ready" end
  do end

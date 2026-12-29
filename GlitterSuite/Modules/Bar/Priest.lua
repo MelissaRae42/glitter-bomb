@@ -32,18 +32,11 @@ local function learn()
  end
 end
 local function scan()
+ local auras=Suite:ReadHelpfulAuras("player")
+ if not auras then return nil end
  local found={}
- for i=1,40 do
-  local name,id,icon,n,expiry
-  if C_UnitAuras and C_UnitAuras.GetBuffDataByIndex then
-   local a=C_UnitAuras.GetBuffDataByIndex("player",i)
-   if not a then break end
-   name,id,icon,n,expiry=a.name,a.spellId,a.icon,a.applications,a.expirationTime
-  elseif UnitBuff then
-   local title,art,count,_,_,ends,_,_,_,spell=UnitBuff("player",i)
-   if not title then break end
-   name,id,icon,n,expiry=title,spell,art,count,ends
-  else return nil end
+ for _,a in ipairs(auras) do
+  local name,id,icon,n,expiry=a.name,a.spellId,a.icon,a.applications,a.expirationTime
   local b=lookup[id] or lookup[name]
   if b then
    local ends=expiry and expiry>0 and expiry or nil

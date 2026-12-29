@@ -1,6 +1,6 @@
 local addonName, Suite = ...
 Suite.name = addonName
-Suite.version = "1.0.25"
+Suite.version = "1.0.26"
 Suite.definitions = {
     {id="Bar", name="Glitter Bar", description="Quick actions, tools, and class utilities in a customizable bar."},
     {id="Bomb", name="Glitter Bomb", description="Visual effects to add sparkle to your gameplay."},
