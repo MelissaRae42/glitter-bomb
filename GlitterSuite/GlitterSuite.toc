@@ -1,0 +1,73 @@
+## Interface: 16001
+## Title: Glitter Suite
+## Author: Melissa Mikulas
+## Version: 1.0.25
+## Notes: Modular quality of life, activity, roleplay and visual effects suite
+## SavedVariables: GlitterSuiteDB
+## SavedVariablesPerCharacter: GlitterSuiteCharacterDB
+## OptionalDeps: LibSharedMedia-3.0, SharedMedia
+## IconTexture: Interface\AddOns\GlitterSuite\Modules\Hugs\Art\Heart
+
+Core\Modules.lua
+Core\Profiles.lua
+Core\Appearance.lua
+Core\Controller.lua
+Core\ControlPanel.lua
+Modules\Bar\Warlock.lua
+Modules\Bar\Layout.lua
+Modules\Bar\Features.lua
+Modules\Bar\Utilities.lua
+Modules\Bar\Order.lua
+Modules\Bar\Skin.lua
+Modules\Bar\Fonts.lua
+Modules\Bar\DemonMoments.lua
+Modules\Bar\Pets.lua
+Modules\Bar\Welcome.lua
+Modules\Bar\Options.lua
+Modules\Bar\Stones.lua
+Modules\Bar\Demons.lua
+Modules\Bar\PetFoods.lua
+Modules\Bar\Hunter.lua
+Modules\Bar\Shaman.lua
+Modules\Bar\Druid.lua
+Modules\Bar\Rogue.lua
+Modules\Bar\Paladin.lua
+Modules\Bar\Mage.lua
+Modules\Bar\Warrior.lua
+Modules\Bar\Priest.lua
+Modules\Bar\Bar.lua
+Modules\Bomb\AFK.lua
+Modules\Bomb\Features.lua
+Modules\Bomb\Skin.lua
+Modules\Bomb\Extras.lua
+Modules\Bomb\Mouse.lua
+Modules\Bomb\Welcome.lua
+Modules\Bomb\Options.lua
+Modules\Bomb\Main.lua
+Modules\Health\Core.lua
+Modules\Health\Tracker.lua
+Modules\Health\Dashboard.lua
+Modules\Hugs\GlitterHugs.lua
+Modules\Notepad\Features.lua
+Modules\Notepad\Skin.lua
+Modules\Notepad\Fonts.lua
+Modules\Notepad\Markdown.lua
+Modules\Notepad\Notes.lua
+Modules\Notepad\Main.lua
+Modules\Notifications\Compat.lua
+Modules\Notifications\Features.lua
+Modules\Notifications\Skin.lua
+Modules\Notifications\Warlock.lua
+Modules\Notifications\Alerts.lua
+Modules\Notifications\PetFoods.lua
+Modules\Notifications\Hunter.lua
+Modules\Notifications\Shaman.lua
+Modules\Notifications\Druid.lua
+Modules\Notifications\Rogue.lua
+Modules\Notifications\Paladin.lua
+Modules\Notifications\Mage.lua
+Modules\Notifications\Warrior.lua
+Modules\Notifications\Priest.lua
+Modules\Notifications\Options.lua
+Modules\Notifications\Main.lua
+Core\Startup.lua
